@@ -8,6 +8,7 @@
    let myGun01
    let myGun02
    let myShooting = 1
+   let myHasLost = false;
 
    // global functions here
 function myHitOther(my1,my2){
@@ -57,12 +58,27 @@ function myCheckHit(){
       document.all.myText01.value = `You shot myImg03, your score is ${myScore}`  
       myScore += 1
    }
+
+   if ( myHitOther('myBullet01','myImg02') ){
+      clearInterval(myGun01)
+      document.getElementById('myBullet01').style.left = '-200px'
+      document.all.myText01.value = `You shot myImg02, your score is ${myScore}`
+      myScore += 1
+   }   
+   
+   if ( myHitOther('myBullet02','myImg02') ){
+      clearInterval(myGun02)
+      document.getElementById('myBullet02').style.left = '-200px'
+      document.all.myText01.value = `You shot myImg02, your score is ${myScore}`  
+      myScore += 1
+   }
    
   // you LOSE refresh the page
-   if (myScore <= 0){
-    document.all.myText01.value = 'You Lose if your score is at zero!'  
-    alert('Sorry you lose, score is zero')
-    location.reload()
+   if (myScore <= 0 && !myHasLost){
+   myHasLost = true;
+   document.all.myText01.value = 'You Lose if your score is at zero!'  
+   alert('Sorry you lose, score is zero')
+   location.reload()
    }
 
    // YOU WIN and go to next level!
