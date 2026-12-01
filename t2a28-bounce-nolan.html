@@ -85,11 +85,11 @@ function myCheckHit(){
       myHorizontalSpeed = myHorizontalSpeed * -1
    }
   // top bounce
-  if ( parseInt(document.getElementById('myImg01').style.left) < 0 ){
+  if ( parseInt(document.getElementById('myImg01').style.top) < 0 ){
       myVerticalSpeed = myVerticalSpeed *= -1
   }
   // bottom bounce
-  if ( parseInt(document.getElementById('myImg01').style.left) > window.innerHeight - document.getElementById('myImg01').height){
+  if ( parseInt(document.getElementById('myImg01').style.top) > window.innerHeight - document.getElementById('myImg01').height){
       myVerticalSpeed *= -1
   }
 
