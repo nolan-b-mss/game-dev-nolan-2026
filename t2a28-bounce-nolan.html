@@ -5,19 +5,19 @@
    document.all.myText01.value = event.key
 
    if (event.key == 'w') {  // w = go up
-     document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
+     document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg02').style.top) - 10 + 'px'
    }
 
    if (event.key == 'a') {  // a = go left
-     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg01').style.left) - 10 + 'px'
+     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg02').style.left) - 10 + 'px'
    }
 
    if (event.key == 'd') {  // d = go right
-     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'
+     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg02').style.left) + 10 + 'px'
    }   
 
    if (event.key == 's') {   // s = go down
-      document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg01').style.top) + 10 + 'px'
+      document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg02').style.top) + 10 + 'px'
    }
 
   myCheckHit()     // checks for all collisions
@@ -94,9 +94,6 @@ function myCheckHit(){
 
 </script>
 
-
-
-
 <input type=button value="Auto Background Left" onclick="{
   clearInterval(myClock)
   let myTemp = '100px 0px'
@@ -107,10 +104,6 @@ function myCheckHit(){
   }, 100)
     
 }">
-
-
-
-
 
 <input type=button value="Auto Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
 
@@ -138,5 +131,5 @@ function myCheckHit(){
 }"><br><br>
 
 
-<img id="myImg01" src="myImgNew.jpg" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
-<img id="myImg02" src="myImgNew.jpg" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:390px;">
+<img id="myImg01" src="images/myImgNew.png" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
+<img id="myImg02" src="images/myImgNew.png" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:390px;">
