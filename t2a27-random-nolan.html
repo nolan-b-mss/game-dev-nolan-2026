@@ -15,8 +15,6 @@
 }"
 onkeydown="{
 
-   document.all.myText01.value = event.key
-
    if (event.key == 'w') {  // w = go up
      document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
    }
@@ -151,4 +149,3 @@ function myCheckHit(){
 <img id="myImg02" src="images/myImgNew01.png" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:190px;">
 <img id="myImg03" src="images/myImgNew01.png" title="myImg03" style="position:absolute; width:100px; height:80px;  left:500px; top:190px;">
 <img id="myImg04" src="images/myImgNew02.png" title="myImg04" style="position:absolute; width:100px; height:80px; left:500px; top:400px;">
-<div id="myText01"></div>

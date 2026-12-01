@@ -2,8 +2,6 @@
 
 <body id="myBody" style="background-repeat:repeat; background-size: 80%" background="images/background01.png"  onkeydown="{
 
-   document.all.myText01.value = event.key
-
    if (event.key == 'w') {  // w = go up
      document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg02').style.top) - 10 + 'px'
    }
@@ -55,6 +53,11 @@ function myHitOther(my1,my2){
    }
 }
 
+function myBounceMove(){
+   document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) += myHorizontalSpeed
+   document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) += myVerticalSpeed
+}
+
 
 function myCheckHit(){
 
@@ -91,6 +94,7 @@ function myCheckHit(){
 
 }
 
+setInterval(myBounceMove, 50);
 
 </script>
 
@@ -110,7 +114,7 @@ function myCheckHit(){
   clearInterval(myTimer01)
   clearInterval(myTimer02)
   myTimer01 = setInterval(function(){
-     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg01').style.left) + myHorizontalSpeed + 'px'
+     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg02').style.left) + myHorizontalSpeed + 'px'
      myCheckHit()     // checks for all collisions
   }, 50)
 
@@ -123,7 +127,7 @@ function myCheckHit(){
   clearInterval(myTimer01)
   clearInterval(myTimer02)
   myTimer02 = setInterval(function(){
-     document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg01').style.top) + myVeritcalSpeed + 'px'
+     document.getElementById('myImg02').style.top = parseInt(document.getElementById('myImg02').style.top) + myVeritcalSpeed + 'px'
      myCheckHit()     // checks for all collisions
   }, 50)
 
@@ -133,4 +137,3 @@ function myCheckHit(){
 
 <img id="myImg01" src="images/myImgNew.png" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
 <img id="myImg02" src="images/myImgNew.png" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:390px;">
-<div id="myText01"></div>
