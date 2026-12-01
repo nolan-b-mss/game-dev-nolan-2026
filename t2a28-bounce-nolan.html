@@ -54,8 +54,9 @@ function myHitOther(my1,my2){
 }
 
 function myBounceMove(){
-   document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) += myHorizontalSpeed
-   document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) += myVerticalSpeed
+   document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + myHorizontalSpeed + 'px'
+   document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + myVerticalSpeed + 'px'
+   myCheckHit()
 }
 
 
