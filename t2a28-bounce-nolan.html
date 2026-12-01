@@ -86,11 +86,11 @@ function myCheckHit(){
    }
   // top bounce
   if ( parseInt(document.getElementById('myImg01').style.left) < 0 ){
-      myVerticalSpeed *= -1
+      myVerticalSpeed = myVerticalSpeed *= -1
   }
   // bottom bounce
-  if ( parseInt(document.getElementById('myImg01').style.left) > window.innerHeight - document.getElementById('myImg01').width){
-      myVerticalSpeed = myVerticalSpeed * -1
+  if ( parseInt(document.getElementById('myImg01').style.left) > window.innerHeight - document.getElementById('myImg01').height){
+      myVerticalSpeed *= -1
   }
 
 }
