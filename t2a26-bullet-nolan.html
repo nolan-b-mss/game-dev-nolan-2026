@@ -34,60 +34,65 @@ function myCheckHit(){
 
    if ( myHitOther('myImg01','myImg02') ){
       document.getElementById('myImg01').style.left = '20px'
-      document.all.myText01.value = `You hit myImg02, your score is ${myScore}` 
+      document.all.myText01.value = `You hit myImg02, -1 score` 
       myScore -= 1
    }   
    
    if ( myHitOther('myImg01','myImg03') ){
        //alert('you lose')
       document.getElementById('myImg01').style.left = '20px'
-      document.all.myText01.value = `You hit myImg03, your score is ${myScore}`
+      document.all.myText01.value = `You hit myImg03, -1 score`
       myScore -= 1
    }   
 
    if ( myHitOther('myBullet01','myImg03') ){
       clearInterval(myGun01)
       document.getElementById('myBullet01').style.left = '-200px'
-      document.all.myText01.value = `You shot myImg03, your score is ${myScore}`
+      document.all.myText01.value = `You shot myImg03, +1 score}`
       myScore += 1
    }   
    
    if ( myHitOther('myBullet02','myImg03') ){
       clearInterval(myGun02)
       document.getElementById('myBullet02').style.left = '-200px'
-      document.all.myText01.value = `You shot myImg03, your score is ${myScore}`  
+      document.all.myText01.value = `You shot myImg03, +1 score`  
       myScore += 1
    }
 
    if ( myHitOther('myBullet01','myImg02') ){
       clearInterval(myGun01)
       document.getElementById('myBullet01').style.left = '-200px'
-      document.all.myText01.value = `You shot myImg02, your score is ${myScore}`
+      document.all.myText01.value = `You shot myImg02, +1 score`
       myScore += 1
    }   
    
    if ( myHitOther('myBullet02','myImg02') ){
       clearInterval(myGun02)
       document.getElementById('myBullet02').style.left = '-200px'
-      document.all.myText01.value = `You shot myImg02, your score is ${myScore}`  
+      document.all.myText01.value = `You shot myImg02, +1 score}`  
       myScore += 1
+   }
+
+   if ( myHitOther('myImg01','myImg04') ){ // you win
+      document.all.myText01.value = 'You hit myImg04 and you win the game!'  
+       alert('You Win, now go to the next level')
+      document.getElementById('myImg01').style.left = '20px'
+      location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/'
+   }
+
+   if ( myHitOther('myBullet01', 'myImg04') ){
+      clearInterval(myGun01)
+      document.getElementById('myBullet01').style.left = '-200px'
+      document.all.myText01.value= 'You shot myImg04, -1 score'
+      myScore -= 1
    }
    
   // you LOSE refresh the page
    if (myScore <= 0 && !myHasLost){
    myHasLost = true;
    document.all.myText01.value = 'You Lose if your score is at zero!'  
-   alert('Sorry you lose, score is zero')
+   alert('Sorry you lost, your score is zero')
    location.reload()
-   }
-
-   // YOU WIN and go to next level!
-
-   if ( myHitOther('myImg01','myImg04') ){
-      document.all.myText01.value = 'You hit myImg04 and you win the game!'  
-       alert('You Win, now go to the next level')
-      document.getElementById('myImg01').style.left = '20px'
-      location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/'
    }
 
    // more if statements here
