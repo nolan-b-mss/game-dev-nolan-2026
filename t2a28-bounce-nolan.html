@@ -34,6 +34,7 @@
    let myTimer02
    let myHorizontalSpeed = 10
    let myVerticalSpeed = 6
+   let myRelocating = false;
    
    // global functions here
 function myHitOther(my1,my2){
@@ -66,9 +67,12 @@ function myCheckHit(){
 
    // YOU WIN and go to next level!
    if ( myHitOther('myImg01','myImg02') ){
-       alert('You Win, now go to the next level')
-      document.getElementById('myImg01').style.left = '20px'
-      location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/index.html'
+      if(!myRelocating){
+         myRelocating = true;
+         alert('You Win, now go to the next level')
+         document.getElementById('myImg01').style.left = '20px'
+         location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/index.html'
+      }
    }
 
    // more if statements here

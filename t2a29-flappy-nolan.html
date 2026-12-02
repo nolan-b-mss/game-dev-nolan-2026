@@ -1,6 +1,6 @@
 
 
-<body id="myBody" style="background-repeat:repeat; background-size: 80%" background="images/myBackground01.png" onload="{myAuto()}" onclick="{
+<body id="myBody" style="background-repeat:repeat; background-size: 80%" background="images/background01.png" onload="{myAuto()}" onclick="{
 
       document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + myJump + 'px'
 
@@ -20,6 +20,7 @@
    let myHorizontalJump = 5;
    let myVertical;
    let myHorizontal;
+   let myRelocating = false;
 
    // global functions here
 function myHitOther(my1,my2){
@@ -78,9 +79,12 @@ function myCheckHit(){
    // YOU WIN and go to next level!
 
    if ( myHitOther('myImg01','myImg04') ){
+      if (!myRelocating){
+         myRelocating = true;
        alert('You Win, now go to the next level')
       document.getElementById('myImg01').style.left = '20px'
-      location = 'https://www.google.ca'
+      location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/'
+      }
    }
 
    // more if statements here
@@ -121,4 +125,4 @@ function myCheckHit(){
 <img id="myImg01" src="images/myImgNew.png"  style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
 <img id="myImg02" src="images/myImgNew01.png"  style="position:absolute; width:10px; height:200px; left:350px; top:90px;">
 <img id="myImg03" src="images/myImgNew01.png"  style="position:absolute; width:200px; height:10px; left:500px; top:400px;">
-<img id="myImg04" src="images/myImgNew02.png"  style="position:absolute; width:100px; height:80px; left:800px; top:400px;">
+<img id="myImg04" src="images/myImgNew02.png"  style="position:absolute; width:100px; height:80px; left:800px; top:650px;">

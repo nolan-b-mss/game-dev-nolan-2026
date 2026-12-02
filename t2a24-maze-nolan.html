@@ -7,6 +7,7 @@
    // global variables here
    let myGlobalX = 0
    let myClock
+   let myRelocating = false;
 
 
    // global functions here
@@ -45,9 +46,12 @@ function myCheckHit(){
    // YOU WIN and go to next level!
 
    if ( myHitOther('myImg01','myImg04') ){
+    if (!myRelocating){
+      myRelocating = true;
        alert('You Win, now go to the next level')
       document.getElementById('myImg01').style.left = '20px'
       location = 'https://nolan-b-mss.github.io/game-dev-nolan-2026/'
+    }
    }
 
    // more if statements here
