@@ -1,4 +1,3 @@
-
 <script>
 
    // global variables here
@@ -7,6 +6,8 @@
    let myClock
    let myScore = "Use WASD to move"
    let myRelocating = false;
+   let myGravitySpeed = 0
+   let myOnGround = false
 
 
    // global functions here
@@ -28,7 +29,7 @@ function myHitOther(my1,my2){
 }
 
 function myCheckHit(){
-   document.all.myText01.value = myScore  // show the present score
+   document.all.myText01.value = myScore 
 
    if ( myHitOther('myImg01','myImg02') ){
       document.getElementById('myImg01').style.left = '20px'
@@ -52,14 +53,31 @@ function myCheckHit(){
 
 }
 
+function myGravity(){
+   myGravitySpeed = myGravitySpeed + 1 
+   document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + myGravitySpeed + 'px'
+   myOnGround = false
+
+   if ( myHitOther('myImg01', 'myPlatform01') && myGravitySpeed >= 0 ){
+      document.getElementById('myImg01').style.top = parseInt(document.getElementById('myPlatform01').style.top) - parseInt(document.getElementById('myImg01').style.height) + 'px'
+      myGravitySpeed = 0
+      myOnGround = true
+   }
+
+   myCheckHit()
+}
+
 </script>
 
-<body id="myBody" style="background-color: black;"  onkeydown="{
+<body id="myBody" style="background-color: black;" onload="{
+   myClock = setInterval(myGravity, 20)
+}" onkeydown="{
 
    document.all.myText01.value = event.key
 
-   if (event.key == 'w') {  // w = go up
-     document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
+   if (event.key == 'w' && myOnGround == true) {  // w = jump
+     myGravitySpeed = -18
+     myOnGround = false
    }
 
    if (event.key == 'a') {  // a = go left
@@ -89,4 +107,7 @@ function myCheckHit(){
 <img id="myImg02" src="sprites/myImgNew01.png"  style="position:absolute; width:100px; height:80px; left:350px; top:190px;">
 <img id="myImg03" src="sprites/myImgNew01.png"  style="position:absolute; width:100px; height:80px; left:500px; top:190px;">
 <img id="myImg04" src="sprites/myImgNew02.png"  style="position:absolute; width:100px; height:80px; left:500px; top:400px;">
+
+<div id="myPlatform01" style="position:absolute; background-color:yellow; width:800px; height:20px; left:0px; top:480px;"></div>
+
 </body>
